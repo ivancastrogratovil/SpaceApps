@@ -11,27 +11,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.room.Room
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
-import com.example.spaceapps.data.local.AppDatabase
-import com.example.spaceapps.data.repository.RocketRepository
+import com.example.spaceapps.SpaceAppsApplication
+import com.example.spaceapps.ui.viewmodel.ViewModelFactory
 
 @Composable
 fun DetailScreen(id: String) {
 
     val context = LocalContext.current
+    val appContainer = (context.applicationContext as SpaceAppsApplication).container
 
-    val db = remember {
-        Room.databaseBuilder(
-            context,
-            AppDatabase::class.java,
-            "spaceapps.db"
-        ).build()
-    }
-
-    val viewModel = remember {
-        DetailViewModel(RocketRepository(db.rocketDao()))
-    }
+    val viewModel: DetailViewModel = viewModel(
+        factory = ViewModelFactory(appContainer)
+    )
 
     LaunchedEffect(id) {
         viewModel.load(id)
@@ -49,7 +42,6 @@ fun DetailScreen(id: String) {
         return
     }
 
-    // ✅ LAZY COLUMN → SCROLL CORRECTO
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()

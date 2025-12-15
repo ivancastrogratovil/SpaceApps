@@ -70,7 +70,7 @@ fun RocketsScreen(navController: NavController) {
                 Text("Mostrar solo activos")
             }
 
-            when (val currentState = state) { // Use a stable variable for the state
+            when (val currentState = state) {
                 is RocketsUiState.Loading -> {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator()

@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import kotlinx.coroutines.launch // <-- Import launch
+import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(navController: NavController) {
@@ -23,7 +23,7 @@ fun LoginScreen(navController: NavController) {
     var passError by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
-    val scope = rememberCoroutineScope() // <-- Create a coroutine scope
+    val scope = rememberCoroutineScope()
 
     Scaffold(snackbarHost = { SnackbarHost(snackbarHostState) }) { padding ->
 
@@ -72,7 +72,6 @@ fun LoginScreen(navController: NavController) {
                                 popUpTo("login") { inclusive = true }
                             }
                         } else {
-                            // Use the scope to launch a coroutine
                             scope.launch {
                                 snackbarHostState.showSnackbar("Credenciales incorrectas")
                             }
