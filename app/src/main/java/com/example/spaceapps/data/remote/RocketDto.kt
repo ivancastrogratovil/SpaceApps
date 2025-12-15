@@ -9,6 +9,7 @@ data class RocketDto(
     val first_flight: String,
     val success_rate_pct: Int,
     val cost_per_launch: Int,
+    val stages: Int,
     val flickr_images: List<String>,
     val wikipedia: String?
 )
